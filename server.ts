@@ -12,8 +12,11 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const app: express.Express = createExpressApp({
+  enableRootStatus: Boolean(process.env.VERCEL),
+});
+
 async function startServer() {
-  const app = createExpressApp();
   const httpServer = http.createServer(app);
   // Dev server must run on port 3000 per environment constraints
   const PORT = Number(process.env.PORT) || 3000;
@@ -52,6 +55,10 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('[SpeakMate Server] Startup failure:', err);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('[SpeakMate Server] Startup failure:', err);
+  });
+}
+
+export default app;
