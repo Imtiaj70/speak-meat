@@ -62,7 +62,7 @@ async function getGoogleAccessToken(): Promise<string | null> {
       }),
     });
 
-    const data = await res.json();
+    const data = (await res.json()) as { access_token?: string; expires_in?: number };
     if (data.access_token) {
       cachedAccessToken = {
         token: data.access_token,
@@ -96,7 +96,7 @@ export async function getAuthorizedDomains(): Promise<string[]> {
       }
     );
     if (res.ok) {
-      const data = await res.json();
+      const data = (await res.json()) as { authorizedDomains?: string[] };
       return data.authorizedDomains || [];
     }
   } catch (err) {
@@ -144,7 +144,7 @@ export async function ensureAuthorizedDomain(rawDomain: string): Promise<{ succe
       return { success: false, authorizedDomains: [] };
     }
 
-    const currentConfig = await currentRes.json();
+    const currentConfig = (await currentRes.json()) as { authorizedDomains?: string[] };
     const existingDomains: string[] = currentConfig.authorizedDomains || [];
 
     if (existingDomains.includes(hostname)) {
@@ -168,7 +168,7 @@ export async function ensureAuthorizedDomain(rawDomain: string): Promise<{ succe
     );
 
     if (patchRes.ok) {
-      const patchData = await patchRes.json();
+      const patchData = (await patchRes.json()) as { authorizedDomains?: string[] };
       const resulting = patchData.authorizedDomains || updatedDomains;
       console.log(`[Firebase Auth Domain] Successfully authorized domain "${hostname}" in project ${projectId}`);
       return { success: true, authorizedDomains: resulting };

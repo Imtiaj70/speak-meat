@@ -134,7 +134,7 @@ export function registerVoiceHandlers(io: Server, socket: Socket) {
    */
   socket.on(
     'voice:offer',
-    (payload: { roomId?: string; targetUserId?: string; offer?: RTCSessionDescriptionInit }) => {
+    (payload: { roomId?: string; targetUserId?: string; offer?: Record<string, any> }) => {
       const { roomId, targetUserId, offer } = payload || {};
       if (!roomId || !targetUserId || !offer) {
         return;
@@ -166,7 +166,7 @@ export function registerVoiceHandlers(io: Server, socket: Socket) {
    */
   socket.on(
     'voice:answer',
-    (payload: { roomId?: string; targetUserId?: string; answer?: RTCSessionDescriptionInit }) => {
+    (payload: { roomId?: string; targetUserId?: string; answer?: Record<string, any> }) => {
       const { roomId, targetUserId, answer } = payload || {};
       if (!roomId || !targetUserId || !answer) {
         return;
@@ -197,7 +197,7 @@ export function registerVoiceHandlers(io: Server, socket: Socket) {
    */
   socket.on(
     'voice:ice-candidate',
-    (payload: { roomId?: string; targetUserId?: string; candidate?: RTCIceCandidateInit }) => {
+    (payload: { roomId?: string; targetUserId?: string; candidate?: Record<string, any> }) => {
       const { roomId, targetUserId, candidate } = payload || {};
       if (!roomId || !targetUserId || !candidate) {
         return;
